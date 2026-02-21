@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Since I Met You 😙🖇️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#ffe4ec,#fff1d6,#e6d9ff);
+    text-align:center;
+}
+
+/* Heading */
+h1{
+    margin-top:30px;
+    color:#ff4d88;
+    font-size:32px;
+}
+
+/* Tree container */
+.tree{
+    position:relative;
+    width:100%;
+    max-width:700px;
+    margin:40px auto;
+    padding:20px 0;
+}
+
+/* Tree trunk */
+.trunk{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:10px;
+    height:100%;
+    background:#8b5a2b;
+    transform:translateX(-50%);
+    border-radius:5px;
+}
+
+/* Memory card */
+.memory{
+    position:relative;
+    width:220px;
+    background:white;
+    padding:10px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+    margin:30px 0;   /* reduced spacing */
+    animation:float 4s ease-in-out infinite;
+}
+
+/* Left branch */
+.memory.left{ left:0; }
+
+/* Right branch */
+.memory.right{ left:calc(100% - 220px); }
+
+/* Branch connector */
+.memory::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:40px;
+    height:4px;
+    background:#8b5a2b;
+}
+
+.memory.left::before{ right:-40px; }
+.memory.right::before{ left:-40px; }
+
+/* Images */
+.memory img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+/* Caption */
+.caption{
+    margin-top:8px;
+    font-size:14px;
+    color:#666;
+}
+
+/* Floating animation */
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-8px); }
+}
+/* Bottom-left button */
+.next-btn{{
+    position:fixed;
+    bottom:25px;
+    left:25px;
+    padding:14px 26px;
+    font-size:16px;
+    font-family:'Poppins',sans-serif;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    transition:all .3s ease;
+    z-index:5;
+}
+
+.next-btn{:hover{
+    transform:scale(1.08);
+    background:#ff2e73;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Since I Met You 😙🖇️</h1>
+
+<div class="tree">
+<div class="trunk"></div>
+
+<div class="memory left"><img src="images/pic1.jpg"><div class="caption">Where everything started ❤️</div></div>
+<div class="memory right"><img src="images/pic2.jpg"><div class="caption">One of my favourite days ✨</div></div>
+<div class="memory left"><img src="images/pic3.jpg"><div class="caption">Still makes me smile 😊</div></div>
+
+<div class="memory right"><img src="images/pic4.jpg"><div class="caption">Another beautiful day 💫</div></div>
+<div class="memory left"><img src="images/pic5.jpg"><div class="caption">Smiles we shared 😊</div></div>
+<div class="memory right"><img src="images/pic6.jpg"><div class="caption">One more unforgettable moment ✨</div></div>
+<div class="memory left"><img src="images/pic7.jpg"><div class="caption">Laughing without reason ❤️</div></div>
+<div class="memory right"><img src="images/pic8.jpg"><div class="caption">Time just stopped here ⏳</div></div>
+<div class="memory left"><img src="images/pic9.jpg"><div class="caption">A little happiness captured 📸</div></div>
+<div class="memory right"><img src="images/pic10.jpg"><div class="caption">Moments like this matter most 💞</div></div>
+<div class="memory left"><img src="images/pic11.jpg"><div class="caption">Still feels like yesterday 🌸</div></div>
+<div class="memory right"><img src="images/pic12.jpg"><div class="caption">Every memory with you is special 💗</div></div>
+<div class="memory left"><img src="images/pic13.jpg"><div class="caption">Holding onto these forever 🤍</div></div>
+<div class="memory right"><img src="images/pic14.jpg"><div class="caption">A story written in moments 📖</div></div>
+
+<div class="memory left"><img src="images/pic15.jpg"><div class="caption">Last click with my Bubuu ❤️</div></div>
+
+</div>
+<button class="next-btn" id="openPage4">Click Here Bubuu</button>
+<script>
+document.getElementById("openPage4").addEventListener("click", function() {
+    window.location.href = "page4.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ffd6e7,#ffe8cc,#e0c3fc);
+    overflow:hidden;
+}
+
+/* MAIN CONTENT */
+.main-content{
+    text-align:center;
+    z-index:2;
+    position:relative;
+}
+
+/* BIG TEXT */
+h1{
+    font-size:48px;
+    color:#ff4d88;
+    animation:fadePop 1.5s ease;
+}
+
+/* BUTTON */
+.enter-btn{
+    margin-top:25px;
+    padding:16px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.enter-btn:hover{
+    transform:scale(1.1);
+}
+
+/* TEXT ANIMATION */
+@keyframes fadePop{
+    from{ opacity:0; transform:scale(.7); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+/* POLAROID WALL */
+.polaroid-wall{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+}
+
+/* POLAROID STYLE */
+.polaroid{
+    position:absolute;
+    width:140px;
+    background:white;
+    padding:10px 10px 25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    transform:rotate(var(--r));
+    animation:floaty 6s ease-in-out infinite;
+}
+
+.polaroid img{
+    width:100%;
+    height:110px;
+    object-fit:cover;
+}
+
+.polaroid span{
+    display:block;
+    margin-top:6px;
+    font-size:12px;
+    color:#444;
+}
+
+/* CENTER FEATURE PHOTO */
+.p-center{
+    top:14%;
+    left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+    width:170px;
+    --r:-2deg;
+}
+
+/* SCATTERED PHOTOS */
+.p1{ top:8%; left:6%; --r:-8deg; }
+.p2{ top:20%; right:8%; --r:6deg; }
+.p3{ bottom:18%; left:10%; --r:10deg; }
+.p4{ bottom:10%; right:12%; --r:-6deg; }
+
+/* FLOAT ANIMATION */
+@keyframes floaty{
+    0%,100%{ transform:translateY(0) rotate(var(--r)); }
+    50%{ transform:translateY(-10px) rotate(var(--r)); }
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:14px;
+    background:var(--c);
+    top:-20px;
+    animation:fall linear forwards;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0.9;
+    }
+}
+
+/* FLOATING HEARTS */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:18px;
+    animation:heartFloat 6s linear forwards;
+    opacity:.8;
+    z-index:1;
+}
+
+@keyframes heartFloat{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- POLAROID BACKGROUND -->
+<div class="polaroid-wall">
+
+  <!-- CENTER SPECIAL PHOTO -->
+  <div class="polaroid p-center">
+    <img src="images/bubuu.jpg">">
+    <span>My Bubuu 💖</span>
+  </div>
+
+  <!-- DECORATIVE PHOTOS -->
+  <div class="polaroid p1">
+    <img src="images/wall1.jpg">
+    <span></span>
+  </div>
+
+  <div class="polaroid p2">
+    <img src="images/wall2.jpg">
+    <span></span>
+  </div>
+
+  <div class="polaroid p3">
+    <img src="images/wall3.jpg">
+    <span></span>
+  </div>
+
+  <div class="polaroid p4">
+    <img src="images/wall4.jpg">
+    <span></span>
+  </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <h1>HAPPY BIRTHDAY BUBUU ❤️</h1>
+    <button class="enter-btn" onclick="openNext()">Ethil Thod Bubuu</button>
+</div>
+
+<script>
+function openNext(){
+    window.location.href = "page2.html";
+}
+
+/* CONFETTI BURST */
+window.addEventListener("load", ()=>{
+    for(let i=0;i<120;i++){
+        const conf=document.createElement("div");
+        conf.className="confetti";
+
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.animationDuration=(2+Math.random()*2)+"s";
+
+        const colors=["#ff4d88","#ffd166","#6ecbff","#b8f2e6","#c77dff"];
+        conf.style.setProperty("--c",colors[Math.floor(Math.random()*colors.length)]);
+
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),4000);
+    }
+});
+
+/* FLOATING HEARTS */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(14+Math.random()*10)+"px";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>

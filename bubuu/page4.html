@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Celebrate 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    min-height:200vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#ffe8cc,#e0c3fc);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+/* TITLE */
+.birthday-text{
+    margin-top:60px;
+    font-size:40px;
+    color:#ff4d88;
+}
+
+/* CAKE STAGE */
+.stage{
+    position:relative;
+    width:260px;
+    height:240px;
+    margin-top:60px;
+}
+
+/* CAKE LAYERS */
+.layer{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%) translateY(-400px);
+    border-radius:20px;
+    box-shadow:0 12px 25px rgba(0,0,0,.25);
+}
+
+.layer::after{
+    content:"";
+    position:absolute;
+    top:-10px;
+    width:100%;
+    height:14px;
+    background:white;
+    border-radius:10px;
+}
+
+/* layer timings */
+.l1{ width:220px;height:50px;background:#ff4d88; bottom:0; animation:drop 1s ease forwards .3s;}
+.l2{ width:190px;height:45px;background:#ff6f91; bottom:55px; animation:drop 1s ease forwards 1.3s;}
+.l3{ width:160px;height:42px;background:#ff85a2; bottom:100px; animation:drop 1s ease forwards 2.3s;}
+.l4{ width:130px;height:38px;background:#ffa6c1; bottom:140px; animation:drop 1s ease forwards 3.3s;}
+
+@keyframes drop{
+    70%{ transform:translateX(-50%) translateY(20px);}
+    100%{ transform:translateX(-50%) translateY(0);}
+}
+
+/* CANDLE */
+.candle{
+    position:absolute;
+    width:18px;
+    height:65px;
+    background:#ffd166;
+    left:50%;
+    transform:translateX(-50%) translateY(-250px);
+    border-radius:8px;
+    animation:candleDrop .7s ease forwards;
+    animation-delay:4.1s;
+}
+
+@keyframes candleDrop{
+    to{ transform:translateX(-50%) translateY(-30px);}
+}
+
+/* FLAME */
+.flame{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:16px;
+    height:20px;
+    background:radial-gradient(circle,#fff 20%,#ff9e00 60%,#ff4d00);
+    border-radius:50%;
+    animation:flicker .4s infinite alternate;
+}
+
+.flame.out{
+    opacity:0;
+    transform:translateX(-50%) scale(0);
+}
+
+@keyframes flicker{
+    from{ transform:translateX(-50%) scale(1);}
+    to{ transform:translateX(-50%) scale(1.15);}
+}
+
+/* WIND */
+.wind{
+    position:absolute;
+    left:-120px;
+    top:-20px;
+    font-size:24px;
+    opacity:0;
+}
+
+.wind.show{
+    animation:windMove 1s ease forwards;
+}
+
+@keyframes windMove{
+    from{ left:-120px; opacity:1;}
+    to{ left:120px; opacity:0;}
+}
+
+/* Blow button */
+.blow-btn{
+    margin-top:30px;
+    padding:14px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+}
+
+/* REALISTIC PARTY POPPER */
+.confetti{
+    position:fixed;
+    width:7px;
+    height:12px;
+    background:var(--c);
+    top:0;
+    left:0;
+    border-radius:2px;
+    opacity:0.9;
+    animation:burst var(--t) cubic-bezier(.2,.8,.2,1) forwards,
+              spin var(--r) linear infinite;
+}
+
+@keyframes burst{
+    0%{ transform:translate(0,0); opacity:1;}
+    100%{ transform:translate(var(--x),var(--y)); opacity:.7;}
+}
+
+@keyframes spin{
+    from{ rotate:0deg;}
+    to{ rotate:360deg;}
+}
+
+/* FLOATING NAV BUTTON */
+.wish-btn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    padding:16px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    background:#ffffffdd;
+    backdrop-filter:blur(8px);
+    color:#ff4d88;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+    opacity:0;
+    transform:translateY(20px);
+    transition:all .4s ease;
+    z-index:999;
+}
+
+.wish-btn.show{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="birthday-text">Happy 21st Birthday Bubuuseee 🎉</div>
+
+<div class="stage">
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
+    <div class="layer l4"></div>
+
+    <div class="candle">
+        <div class="flame"></div>
+        <div class="wind" id="wind">💨</div>
+    </div>
+</div>
+
+<button class="blow-btn" onclick="blowCandle()">Click to Shoo the Candle</button>
+
+<button class="wish-btn" id="wishBtn" onclick="openWish()">Bubuu I Wish You</button>
+
+<script>
+function blowCandle(){
+    document.querySelector(".flame").classList.add("out");
+    document.getElementById("wind").classList.add("show");
+
+    for(let i=0;i<90;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+
+        const angle=Math.random()*Math.PI/1.6;
+        const distance=400+Math.random()*500;
+
+        const x=Math.cos(angle)*distance;
+        const y=Math.sin(angle)*distance;
+
+        c.style.setProperty("--x",x+"px");
+        c.style.setProperty("--y",y+"px");
+        c.style.setProperty("--t",(1.2+Math.random()*0.6)+"s");
+        c.style.setProperty("--r",(2+Math.random()*2)+"s");
+
+        const colors=["#ff6b88","#ffd166","#4ecdc4","#a29bfe","#f7b267"];
+        c.style.setProperty("--c",colors[Math.floor(Math.random()*colors.length)]);
+
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2200);
+    }
+}
+
+window.addEventListener("scroll",()=>{
+    if(window.scrollY>200){
+        document.getElementById("wishBtn").classList.add("show");
+    }
+});
+
+function openWish(){
+    window.location.href="page5.html";
+}
+</script>
+
+</body>
+</html>

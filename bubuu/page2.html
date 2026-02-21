@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panda Question 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#ffe8cc,#e0c3fc);
+    overflow:hidden;
+}
+
+/* top teasing text */
+.top-text{
+    position:absolute;
+    top:30px;
+    font-size:24px;
+    font-weight:700;
+    color:#8e24aa;
+    animation:floatText 2s ease-in-out infinite;
+}
+@keyframes floatText{
+    50%{ transform:translateY(-6px); }
+}
+
+/* panda head */
+.panda{
+    position:relative;
+    width:180px;
+    height:180px;
+    background:#fff;
+    border-radius:50%;
+    border:6px solid #222;
+}
+
+/* ears */
+.panda::before,.panda::after{
+    content:"";
+    position:absolute;
+    width:70px;height:70px;
+    background:#222;
+    border-radius:50%;
+    top:-25px;
+}
+.panda::before{ left:-10px; }
+.panda::after{ right:-10px; }
+
+/* eye patches */
+.patch{
+    position:absolute;
+    width:60px;height:70px;
+    background:#222;
+    border-radius:50%;
+    top:48px;
+}
+.patch.left{ left:28px; transform:rotate(-15deg); }
+.patch.right{ right:28px; transform:rotate(15deg); }
+
+/* eyes */
+.eye{
+    position:absolute;
+    width:26px;height:26px;
+    background:#fff;
+    border-radius:50%;
+    top:62px;
+    overflow:hidden;
+}
+.eye.left{ left:45px; }
+.eye.right{ right:45px; }
+
+/* eyelid */
+.lid{
+    position:absolute;
+    width:100%;
+    height:0%;
+    background:#222;
+    border-radius:50%;
+    transition:.3s;
+}
+
+/* pupil */
+.pupil{
+    width:12px;height:12px;
+    background:#111;
+    border-radius:50%;
+    margin:7px;
+    transition:.3s;
+}
+
+/* eyebrow */
+.brow{
+    position:absolute;
+    width:22px;height:5px;
+    background:#222;
+    top:-10px;
+    left:2px;
+    border-radius:4px;
+    transition:.3s;
+}
+
+/* blush */
+.blush{
+    position:absolute;
+    width:22px;height:12px;
+    background:rgba(255,120,150,.5);
+    border-radius:50%;
+    top:105px;
+    opacity:0;
+    transition:.4s;
+}
+.blush.left{ left:40px; }
+.blush.right{ right:40px; }
+
+/* mouth */
+.mouth{
+    position:absolute;
+    width:34px;height:18px;
+    border:4px solid #222;
+    border-top:none;
+    border-radius:0 0 40px 40px;
+    bottom:38px;
+    left:50%;
+    transform:translateX(-50%);
+    transition:.35s ease;
+}
+
+/* crying emotion */
+.cry .lid{ height:65%; }
+.cry .brow{ transform:rotate(25deg); }
+.cry .pupil{ transform:translateY(4px); }
+.cry .mouth{
+    border-top:4px solid #222;
+    border-bottom:none;
+    border-radius:40px 40px 0 0;
+}
+
+/* happy emotion */
+.happy .lid{ height:0%; }
+.happy .brow{ transform:rotate(-10deg); }
+.happy .pupil{ transform:translateY(-3px); }
+.happy .blush{ opacity:1; }
+.happy .mouth{
+    border-top:none;
+    border-radius:0 0 60px 60px;
+    width:42px;height:24px;
+}
+
+/* question */
+.question{
+    margin-top:25px;
+    font-size:28px;
+    font-weight:700;
+    color:#c2185b;
+}
+
+/* buttons */
+button{
+    margin:20px;
+    padding:28px 70px;
+    font-size:26px;
+    font-weight:700;
+    border:none;
+    border-radius:60px;
+    cursor:pointer;
+    transition:.25s;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+#yes{ background:#ff4d88;color:white; }
+#no{ background:white; }
+
+/* memory button */
+.memory-btn{
+    position:absolute;
+    bottom:25px;
+    padding:14px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    background:#ffffffcc;
+    backdrop-filter:blur(6px);
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* tears */
+.tear{
+    position:absolute;
+    width:6px;height:14px;
+    background:linear-gradient(#6ec6ff,#2196f3);
+    border-radius:50%;
+    animation:tearFall 1.1s linear forwards;
+}
+@keyframes tearFall{
+    to{ transform:translateY(70px); opacity:0; }
+}
+
+/* kisses */
+.kiss{
+    position:absolute;
+    font-size:22px;
+    opacity:0;
+    animation:kissFloat 2.4s ease-out forwards;
+}
+@keyframes kissFloat{
+    15%{opacity:1;}
+    100%{
+        transform:translate(var(--x),var(--y)) scale(1.2) rotate(var(--r));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-text">Bubuuu… No thott nokuuu 😤</div>
+
+<div class="panda" id="panda">
+    <div class="patch left"></div>
+    <div class="patch right"></div>
+
+    <div class="eye left">
+        <div class="lid"></div>
+        <div class="pupil"></div>
+        <div class="brow"></div>
+    </div>
+
+    <div class="eye right">
+        <div class="lid"></div>
+        <div class="pupil"></div>
+        <div class="brow"></div>
+    </div>
+
+    <div class="blush left"></div>
+    <div class="blush right"></div>
+    <div class="mouth"></div>
+</div>
+
+<div class="question">Will You Be My Bubuu For Ever?</div>
+
+<div>
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 🙈</button>
+</div>
+
+<button class="memory-btn" onclick="showMemory()">Bubuun ith orma indo 💭</button>
+
+<script>
+let noCount=0;
+let cryInterval=null;
+
+const panda=document.getElementById("panda");
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const eyes=document.querySelectorAll(".eye");
+
+function cry(intensity){
+    if(cryInterval) clearInterval(cryInterval);
+
+    cryInterval=setInterval(()=>{
+        eyes.forEach(eye=>{
+            const tear=document.createElement("div");
+            tear.className="tear";
+
+            const rect=eye.getBoundingClientRect();
+            tear.style.left=rect.left+rect.width/2+"px";
+            tear.style.top=rect.bottom+"px";
+
+            document.body.appendChild(tear);
+            setTimeout(()=>tear.remove(),1000);
+        });
+    },450);
+}
+
+function stopCry(){
+    if(cryInterval) clearInterval(cryInterval);
+    document.querySelectorAll(".tear").forEach(t=>t.remove());
+}
+
+noBtn.onclick=()=>{
+    panda.classList.add("cry");
+    noCount++;
+    cry(noCount);
+
+    if(noCount>=2){
+        noBtn.style.display="none";
+        yesBtn.style.transform="scale(1.6)";
+    }else{
+        noBtn.style.transform="scale(0.6)";
+        yesBtn.style.transform="scale(1.3)";
+    }
+};
+
+yesBtn.onclick=()=>{
+    stopCry();
+    panda.classList.remove("cry");
+    panda.classList.add("happy");
+    sendKisses();
+};
+
+function sendKisses(){
+    const rect=panda.getBoundingClientRect();
+    let count=0;
+
+    const interval=setInterval(()=>{
+        if(count>18){clearInterval(interval);return;}
+
+        const kiss=document.createElement("div");
+        kiss.className="kiss";
+        kiss.innerHTML="💋";
+
+        kiss.style.left=rect.left+rect.width/2+"px";
+        kiss.style.top=rect.top+rect.height*0.6+"px";
+
+        kiss.style.setProperty("--x",(Math.random()*160-80)+"px");
+        kiss.style.setProperty("--y",(-140-Math.random()*60)+"px");
+        kiss.style.setProperty("--r",(Math.random()*60-30)+"deg");
+
+        document.body.appendChild(kiss);
+        setTimeout(()=>kiss.remove(),2400);
+
+        count++;
+    },120);
+}
+
+/* ✅ THIS OPENS PAGE 3 */
+function showMemory(){
+    window.location.href = "page3.html";
+}
+</script>
+
+</body>
+</html>
